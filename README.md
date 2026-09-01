@@ -1,5 +1,9 @@
 # Yến Sào Mười Thiết Đào Đào
 
+<p align="center">
+  <img src="public/logo_transparent.png" alt="Birdnest Logo" width="80" />
+</p>
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.6-black?logo=next.js&style=flat-square)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&style=flat-square)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7.3-3178C6?logo=typescript&style=flat-square)](https://www.typescriptlang.org/)
