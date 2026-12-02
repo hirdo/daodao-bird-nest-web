@@ -9,7 +9,7 @@ interface Product {
   id: string
   name: string
   category: string
-  price: number
+  price: number | string
   image: string
   images?: string[]
   created_at: string

@@ -1,6 +1,7 @@
 import { verifyAdminSession } from '@/lib/auth'
 import { getSupabaseAdmin } from '@/lib/db'
 import { revalidatePath } from 'next/cache'
+import { priceDbErrorMessage, validatePriceInput } from '@/lib/products'
 
 export async function GET() {
   const isAdmin = await verifyAdminSession()
@@ -33,6 +34,11 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json()
+    const priceCheck = validatePriceInput(body.price)
+    if ('error' in priceCheck) {
+      return Response.json({ error: priceCheck.error }, { status: 400 })
+    }
+    body.price = priceCheck.price
     const admin = getSupabaseAdmin()
     if (!admin) {
       return Response.json({ error: 'Database not configured' }, { status: 500 })
@@ -40,7 +46,7 @@ export async function POST(request: Request) {
     const { data, error } = await admin.from('products').insert([body]).select()
 
     if (error) {
-      return Response.json({ error: error.message }, { status: 500 })
+      return Response.json({ error: priceDbErrorMessage(error.message) }, { status: 500 })
     }
 
     revalidatePath('/')

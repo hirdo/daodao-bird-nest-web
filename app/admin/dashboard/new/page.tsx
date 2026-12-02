@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useCallback, useRef, useState } from 'react'
 import { ImageUploader } from '@/components/admin/ImageUploader'
+import { parsePrice } from '@/lib/products'
 
 type FormShape = {
   name: string
@@ -66,10 +67,17 @@ export default function NewProductPage() {
       return
     }
 
+    const price = parsePrice(form.price)
+    if (price === null) {
+      setError('Vui lòng nhập giá (số hoặc chữ, ví dụ: 2000000 hoặc "Liên hệ")')
+      setSaving(false)
+      return
+    }
+
     const body = {
       name: form.name,
       category: form.category,
-      price: Number(form.price),
+      price,
       image: images[0],
       images: images,
       description: form.description,
@@ -183,8 +191,10 @@ export default function NewProductPage() {
                   Giá (VND)
                 </label>
                 <input
-                  type="number"
+                  type="text"
                   value={form.price}
+                  placeholder='VD: 2000000 hoặc "Liên hệ"'
+                  maxLength={100}
                   onChange={(e) => update('price', e.target.value)}
                   required
                   className="w-full border rounded-lg px-4 py-2.5 font-sans text-sm"

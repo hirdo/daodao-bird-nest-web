@@ -1,7 +1,7 @@
 'use client'
 
 import { useAppContext } from '@/app/context'
-import { formatPrice } from '@/lib/products'
+import { formatPrice, getNumericPrice } from '@/lib/products'
 import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -20,7 +20,11 @@ export function CartPage() {
     paymentMethod: 'bank-transfer',
   })
 
-  const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
+  // Items with a text price (e.g. "Liên hệ") are quoted separately, so they add 0 here.
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + (getNumericPrice(item.product.price) ?? 0) * item.quantity,
+    0
+  )
   const shipping = subtotal > 5000000 ? 0 : 500000
   const total = subtotal + shipping
 
@@ -160,7 +164,12 @@ export function CartPage() {
 
                     <div className="flex items-center gap-3">
                       <p className="font-sans font-bold" style={{ color: '#c8922a' }}>
-                        {formatPrice(item.product.price * item.quantity)}
+                        {(() => {
+                          const unit = getNumericPrice(item.product.price)
+                          return unit === null
+                            ? formatPrice(item.product.price)
+                            : formatPrice(unit * item.quantity)
+                        })()}
                       </p>
                       <button
                         onClick={() => removeFromCart(item.product.id)}
