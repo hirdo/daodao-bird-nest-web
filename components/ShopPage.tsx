@@ -2,7 +2,7 @@
 
 import type { Product } from '@/app/context'
 import { useAppContext } from '@/app/context'
-import { categories } from '@/lib/products'
+import { categories, getNumericPrice } from '@/lib/products'
 import { Check, ListFilter as Filter } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ProductCard } from './ProductCard'
@@ -36,13 +36,19 @@ export function ShopPage({ products }: ShopPageProps) {
   if (categoryFilters.length > 0) {
     filteredProducts = filteredProducts.filter((p: Product) => categoryFilters.includes(p.category))
   }
-  filteredProducts = filteredProducts.filter(
-    (p: Product) => p.price >= priceRange[0] && p.price <= priceRange[1]
-  )
-  if (sortBy === 'price-low') {
-    filteredProducts = [...filteredProducts].sort((a: Product, b: Product) => a.price - b.price)
-  } else if (sortBy === 'price-high') {
-    filteredProducts = [...filteredProducts].sort((a: Product, b: Product) => b.price - a.price)
+  // Text prices (e.g. "Liên hệ") have no amount: keep them visible and sort them last.
+  filteredProducts = filteredProducts.filter((p: Product) => {
+    const price = getNumericPrice(p.price)
+    return price === null || (price >= priceRange[0] && price <= priceRange[1])
+  })
+  if (sortBy === 'price-low' || sortBy === 'price-high') {
+    const dir = sortBy === 'price-low' ? 1 : -1
+    filteredProducts = [...filteredProducts].sort((a: Product, b: Product) => {
+      const pa = getNumericPrice(a.price)
+      const pb = getNumericPrice(b.price)
+      if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0)
+      return (pa - pb) * dir
+    })
   } else if (sortBy === 'rating') {
     filteredProducts = [...filteredProducts].sort((a: Product, b: Product) => b.rating - a.rating)
   }

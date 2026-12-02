@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 interface ProductPreview {
   id: string
   name: string
-  price: number
+  price: number | string
   image: string
   images?: string[]
 }

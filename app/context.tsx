@@ -9,7 +9,7 @@ export interface Product {
   image: string
   images?: string[]
   description: string
-  price: number
+  price: number | string
   category: string
   rating: number
   reviews: number
