@@ -1,7 +1,5 @@
 'use client'
 
-import { Award, Users, Factory } from 'lucide-react'
-
 export function AboutPage() {
   return (
     <main style={{ backgroundColor: '#fdf8f3', color: '#1a0a00' }}>
@@ -17,7 +15,7 @@ export function AboutPage() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div className="max-w-4xl mb-16">
           {/* Text Content */}
           <div>
             <h2 style={{ fontFamily: 'var(--font-sans)', color: '#1a0a00' }} className="text-3xl font-bold mb-6">
@@ -35,64 +33,10 @@ export function AboutPage() {
               </p>
             </div>
           </div>
-
-          {/* Stats */}
-          <div className="space-y-6">
-            {[
-              { icon: Factory, title: 'Nhà Máy Hiện Đại', desc: 'Công nghệ sản xuất tiên tiến' },
-              { icon: Users, title: 'Nhân Viên Chuyên Nghiệp', desc: 'Tay nghề cao, giàu kinh nghiệm' },
-              { icon: Award, title: 'Sản Phẩm Chất Lượng', desc: 'Chứng nhận quốc tế' },
-            ].map((item, index) => (
-              <div
-                key={index}
-                style={{ backgroundColor: '#ffffff', borderLeft: '4px solid #c8922a' }}
-                className="p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-start gap-4">
-                  <item.icon className="w-8 h-8 flex-shrink-0 mt-1" style={{ color: '#c8922a' }} />
-                  <div>
-                    <h3 style={{ fontFamily: 'var(--font-sans)' }} className="font-bold text-lg mb-2">
-                      {item.title}
-                    </h3>
-                    <p style={{ fontFamily: 'var(--font-sans)', color: '#8a6a40' }} className="text-sm">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Certificates Section */}
-        <div style={{ backgroundColor: '#ffffff' ,  borderColor: '#e8d5b0' }} className="rounded-lg p-12 border" >
-          <h2 style={{ fontFamily: 'var(--font-sans)', color: '#1a0a00' }} className="text-3xl font-bold mb-8 text-center">
-            Chứng Nhận Giải Thưởng
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              'Chứng nhận Hàng Việt Nam Chất lượng cao 2016',
-              'Đạt Tiêu chuẩn Vệ sinh An toàn thực phẩm của Bộ Y tế',
-              'Phù hợp tiêu chuẩn hàng Việt Nam Chất lượng',
-              'Cúp vàng Sản phẩm tiêu biểu 1000 năm Thăng Long Hà Nội',
-              'Công ty uy tín hàng đầu Việt Nam',
-              'Thương hiệu được tin tưởng nhất trong ngành',
-            ].map((cert, index) => (
-              <div
-                key={index}
-                style={{ backgroundColor: '#fdf3e3' }}
-                className="p-4 rounded-lg text-center"
-              >
-                <p style={{ fontFamily: 'var(--font-sans)', color: '#4a3728' }} className="text-sm font-semibold">
-                  {cert}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Message Section */}
-        <div className="mt-16 text-center">
+        <div className="text-center">
           <p
             style={{ fontFamily: 'var(--font-sans)', color: '#4a3728' }}
             className="text-lg leading-relaxed max-w-3xl mx-auto italic"

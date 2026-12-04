@@ -75,7 +75,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Giá */}
-        <p className="font-sans font-bold text-lg mb-4" style={{ color: '#c8922a' }}>
+        <p className="font-sans font-bold text-lg leading-snug mb-4 break-words" style={{ color: '#c8922a' }}>
           {formatPrice(product.price)}
         </p>
 

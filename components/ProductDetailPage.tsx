@@ -239,7 +239,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
 
             {/* Giá */}
             <div className="mb-6 pb-6 border-b" style={{ borderColor: '#e8d5b0' }}>
-              <p className="font-sans text-4xl font-bold" style={{ color: '#c8922a' }}>
+              <p className="font-sans text-4xl font-bold leading-tight break-words" style={{ color: '#c8922a' }}>
                 {formatPrice(product.price)}
               </p>
               <p className="font-sans text-sm mt-2" style={{ color: '#8a6a40' }}>
@@ -248,7 +248,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
             </div>
 
             {/* Mô tả ngắn */}
-            <p className="font-sans leading-relaxed mb-6" style={{ color: '#1a0a00' }}>
+            <p className="font-sans leading-relaxed mb-6 whitespace-pre-line break-words" style={{ color: '#1a0a00' }}>
               {product.description}
             </p>
 
@@ -322,7 +322,7 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
 
           {activeTab === 'description' && (
             <div className="max-w-3xl space-y-4">
-              <p className="font-sans leading-relaxed" style={{ color: '#1a0a00' }}>
+              <p className="font-sans leading-relaxed whitespace-pre-line break-words" style={{ color: '#1a0a00' }}>
                 {product.description}
               </p>
               <p className="font-sans leading-relaxed" style={{ color: '#1a0a00' }}>
@@ -334,9 +334,9 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
           {activeTab === 'specs' && product.specs && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl">
               {product.specs.map((spec, index) => (
-                <div key={index} className="flex items-center gap-3 py-3 border-b" style={{ borderColor: '#e8d5b0' }}>
+                <div key={index} className="flex items-start gap-3 py-3 border-b" style={{ borderColor: '#e8d5b0' }}>
                   <CheckCircle className="w-5 h-5 flex-shrink-0" style={{ color: '#c8922a' }} />
-                  <span className="font-sans text-sm" style={{ color: '#1a0a00' }}>{spec}</span>
+                  <span className="font-sans text-sm leading-relaxed break-words min-w-0" style={{ color: '#1a0a00' }}>{spec}</span>
                 </div>
               ))}
             </div>
