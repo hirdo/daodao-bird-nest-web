@@ -350,7 +350,7 @@ export default function EditProductPage({ params }: EditProps) {
                 value={form.description}
                 onChange={(e) => update('description', e.target.value)}
                 required
-                rows={3}
+                rows={6}
                 className="w-full border rounded-lg px-4 py-2.5 font-sans text-sm"
                 style={{
                   borderColor: '#e8d5b0',
