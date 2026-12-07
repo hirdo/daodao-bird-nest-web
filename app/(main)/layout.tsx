@@ -11,7 +11,7 @@ export default function MainLayout({
 }>) {
   return (
     <AppProvider>
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="storefront min-h-screen bg-background flex flex-col">
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

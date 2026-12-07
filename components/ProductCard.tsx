@@ -22,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div
-      className="rounded-xl overflow-hidden transition-shadow duration-300 hover:shadow-xl border"
+      className="h-full flex flex-col rounded-xl overflow-hidden transition-shadow duration-300 hover:shadow-xl border"
       style={{ backgroundColor: '#ffffff', borderColor: '#e8d5b0' }}
     >
       {/* Hình ảnh */}
@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
           className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div
-          className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold text-white"
+          className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold text-white"
           style={{ backgroundColor: '#c8922a' }}
         >
           {product.category}
@@ -46,17 +46,17 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Nội dung */}
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <Link
           href={`/product/${slug}`}
-          className="block w-full text-left font-sans font-bold text-base mb-2 leading-snug line-clamp-1 hover:underline"
+          className="w-full text-left font-sans font-bold text-sm sm:text-base mb-1.5 sm:mb-2 leading-snug line-clamp-2 min-h-[2.75em] hover:underline"
           style={{ color: '#1a0a00' }}
         >
           {product.name}
         </Link>
 
         {/* Đánh giá */}
-        <div className="flex items-center gap-1 mb-3">
+        <div className="flex items-center gap-1 mb-2 sm:mb-3">
           <div className="flex">
             {[...Array(5)].map((_, i) => (
               <Star
@@ -75,14 +75,14 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Giá */}
-        <p className="font-sans font-bold text-lg leading-snug mb-4 break-words" style={{ color: '#c8922a' }}>
+        <p className="font-sans font-bold text-base sm:text-lg leading-snug mb-3 sm:mb-4 break-words" style={{ color: '#c8922a' }}>
           {formatPrice(product.price)}
         </p>
 
         {/* Nút thêm giỏ */}
         <button
           onClick={handleAddToCart}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-sans font-semibold text-sm text-white transition-all hover:opacity-90"
+          className="mt-auto w-full flex items-center justify-center gap-1.5 sm:gap-2 py-2 sm:py-2.5 rounded-lg font-sans font-semibold text-xs sm:text-sm text-white transition-all hover:opacity-90"
           style={{ backgroundColor: '#8b1a1a' }}
         >
           <ShoppingCart className="w-4 h-4" />

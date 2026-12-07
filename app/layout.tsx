@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Be_Vietnam_Pro, Playfair_Display } from 'next/font/google'
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+// Self-hosted by next/font (no render-blocking request to Google at runtime).
+// Both families ship a full Vietnamese subset, so stacked diacritics render correctly.
+const bodyFont = Be_Vietnam_Pro({
+  variable: '--font-be-vietnam',
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+// Serif display face for storefront page/section titles (see `.storefront` in globals.css)
+const headingFont = Playfair_Display({
+  variable: '--font-playfair',
+  subsets: ['latin', 'vietnamese'],
+  weight: ['600', '700'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -46,9 +53,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" style={{ backgroundColor: '#fdf8f3' }}>
+    <html lang="vi" className={`${bodyFont.variable} ${headingFont.variable}`} style={{ backgroundColor: '#fdf8f3' }}>
       <meta name="google-site-verification" content="58yA90eR6HwpV9UzMPiKFK5bLNZjC_wbel6ZEf7WfTI" />
-      <body style={{ backgroundColor: '#fdf8f3', color: '#1a0a00' }} className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body style={{ backgroundColor: '#fdf8f3', color: '#1a0a00' }} className="antialiased">
         {children}
         <SpeedInsights />
       </body>
