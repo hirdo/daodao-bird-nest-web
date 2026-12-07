@@ -82,7 +82,8 @@ export async function POST(request: Request) {
   const { subject, text, html } = formatContactEmail(result.data)
   try {
     await mailer.sendMail({
-      from: { name: 'Website Yến Sào Mười Thiết', address: process.env.SMTP_USER! },
+      // CONTACT_FROM is needed when the SMTP login is not an email address (e.g. Resend: user "resend").
+      from: { name: 'Website Yến Sào Mười Thiết', address: process.env.CONTACT_FROM || process.env.SMTP_USER! },
       to: process.env.CONTACT_TO || DEFAULT_RECIPIENT,
       // The recipient is fixed server-side; the visitor's address only goes in Reply-To.
       replyTo: { name: result.data.name, address: result.data.email },

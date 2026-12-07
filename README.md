@@ -135,11 +135,13 @@ SESSION_SECRET=
 ADMIN_USER=
 ADMIN_PASS=
 
-# Contact form email (Gmail SMTP). SMTP_PASS is a Gmail *App Password*, not the account password:
+# Contact form email. Messages are delivered to CONTACT_TO (default: yensaomuoithiet.daodao@gmail.com).
+# SMTP_USER is the *sending* account: any Gmail you control (e.g. one created just for the website),
+# not necessarily the shop's. SMTP_PASS is that account's Gmail *App Password* (not its normal password):
 # Google Account → Security → 2-Step Verification (must be on) → App passwords.
-SMTP_USER=yensaomuoithiet.daodao@gmail.com
+SMTP_USER=
 SMTP_PASS=
-# Optional: CONTACT_TO (recipient, defaults to yensaomuoithiet.daodao@gmail.com), SMTP_HOST, SMTP_PORT
+# Optional: CONTACT_TO, CONTACT_FROM (sender address if SMTP_USER is not an email, e.g. Resend), SMTP_HOST, SMTP_PORT
 ```
 
 ## Install and Run
