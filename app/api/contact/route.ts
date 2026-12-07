@@ -1,12 +1,26 @@
-import nodemailer, { type Transporter } from 'nodemailer'
 import { formatContactEmail, isSpam, validateContact } from '@/lib/contact'
 
-// nodemailer needs Node APIs (sockets/TLS), not the Edge runtime.
-export const runtime = 'nodejs'
+/**
+ * Contact form endpoint: validates the message and emails it to the shop via
+ * Resend's HTTP API (https://resend.com), sending from an address on the
+ * shop's own verified domain.
+ *
+ * Env:
+ *   RESEND_API_KEY  – Resend API key (secret, server-side only)
+ *   CONTACT_FROM    – sender on the verified domain, e.g. noreply@yensaomuoithietdaodao.com
+ *                     (or "Name <noreply@…>")
+ *   CONTACT_TO      – optional recipient, defaults to the shop's Gmail
+ */
 
 const DEFAULT_RECIPIENT = 'yensaomuoithiet.daodao@gmail.com'
+const SENDER_NAME = 'Website Yến Sào Mười Thiết'
+// Same override the official Resend SDK honours; leave unset in production.
+const RESEND_API_URL = `${process.env.RESEND_BASE_URL || 'https://api.resend.com'}/emails`
+const SEND_TIMEOUT_MS = 10_000
+
 const NOT_CONFIGURED =
   'Chức năng gửi tin nhắn chưa sẵn sàng. Vui lòng gọi 0938 013 789 hoặc nhắn Zalo cho chúng tôi.'
+const SEND_FAILED = 'Không gửi được tin nhắn. Vui lòng thử lại hoặc gọi 0938 013 789.'
 
 // ── Best-effort rate limit: 5 messages / 10 minutes per IP ─────────────────
 // In-memory, so on serverless it is per instance; enough to stop casual abuse.
@@ -28,25 +42,6 @@ function rateLimited(ip: string): boolean {
     for (const [key, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key)
   }
   return false
-}
-
-// ── SMTP transport (Gmail by default), created once per instance ───────────
-let transporter: Transporter | null = null
-
-function getTransporter(): Transporter | null {
-  const user = process.env.SMTP_USER
-  const pass = process.env.SMTP_PASS
-  if (!user || !pass) return null
-  if (!transporter) {
-    const port = Number(process.env.SMTP_PORT || 465)
-    transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port,
-      secure: port === 465,
-      auth: { user, pass },
-    })
-  }
-  return transporter
 }
 
 export async function POST(request: Request) {
@@ -73,30 +68,41 @@ export async function POST(request: Request) {
   const result = validateContact(body)
   if ('error' in result) return Response.json({ error: result.error }, { status: 400 })
 
-  const mailer = getTransporter()
-  if (!mailer) {
-    console.error('Contact form: SMTP_USER / SMTP_PASS are not set')
+  const apiKey = process.env.RESEND_API_KEY
+  const fromEnv = process.env.CONTACT_FROM?.trim()
+  if (!apiKey || !fromEnv) {
+    console.error('Contact form: RESEND_API_KEY / CONTACT_FROM are not set')
     return Response.json({ error: NOT_CONFIGURED }, { status: 503 })
   }
 
   const { subject, text, html } = formatContactEmail(result.data)
+  const payload = {
+    from: fromEnv.includes('<') ? fromEnv : `${SENDER_NAME} <${fromEnv}>`,
+    // The recipient is fixed server-side; the visitor's address only goes in Reply-To
+    // (plain address: it is validated and has no spaces, unlike a free-text display name).
+    to: [process.env.CONTACT_TO || DEFAULT_RECIPIENT],
+    reply_to: result.data.email,
+    subject,
+    text,
+    html,
+  }
+
   try {
-    await mailer.sendMail({
-      // CONTACT_FROM is needed when the SMTP login is not an email address (e.g. Resend: user "resend").
-      from: { name: 'Website Yến Sào Mười Thiết', address: process.env.CONTACT_FROM || process.env.SMTP_USER! },
-      to: process.env.CONTACT_TO || DEFAULT_RECIPIENT,
-      // The recipient is fixed server-side; the visitor's address only goes in Reply-To.
-      replyTo: { name: result.data.name, address: result.data.email },
-      subject,
-      text,
-      html,
+    const res = await fetch(RESEND_API_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     })
+    if (!res.ok) {
+      // Resend errors are JSON: { name, statusCode, message } — e.g. an unverified domain.
+      const detail = await res.text().catch(() => '')
+      console.error(`Contact form: Resend responded ${res.status}: ${detail.slice(0, 500)}`)
+      return Response.json({ error: SEND_FAILED }, { status: 502 })
+    }
   } catch (err) {
-    console.error('Contact form: sending failed', err)
-    return Response.json(
-      { error: 'Không gửi được tin nhắn. Vui lòng thử lại hoặc gọi 0938 013 789.' },
-      { status: 502 }
-    )
+    console.error('Contact form: request to Resend failed', err)
+    return Response.json({ error: SEND_FAILED }, { status: 502 })
   }
 
   return Response.json({ ok: true })
