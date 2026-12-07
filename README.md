@@ -134,6 +134,13 @@ SUPABASE_SERVICE_ROLE_KEY=
 SESSION_SECRET=
 ADMIN_USER=
 ADMIN_PASS=
+
+# Contact form email, sent with Resend (https://resend.com) from the shop's own domain.
+# 1. Resend → Domains → add the domain, create the DNS records it shows, wait for "Verified".
+# 2. Resend → API Keys → create a key with "Sending access".
+RESEND_API_KEY=
+CONTACT_FROM=noreply@yensaomuoithietdaodao.com
+# Optional: CONTACT_TO (recipient, defaults to yensaomuoithiet.daodao@gmail.com)
 ```
 
 ## Install and Run

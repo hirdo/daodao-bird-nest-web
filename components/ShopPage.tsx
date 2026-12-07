@@ -178,7 +178,7 @@ export function ShopPage({ products }: ShopPageProps) {
           {/* Lưới sản phẩm */}
           <div className="flex-1">
             {loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="rounded-lg h-96 animate-pulse" style={{ backgroundColor: '#e8d5b0' }} />
                 ))}
@@ -191,7 +191,7 @@ export function ShopPage({ products }: ShopPageProps) {
                     <> trong <em>{categoryFilters.join(', ')}</em></>
                   )}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                   {filteredProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}

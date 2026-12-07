@@ -242,9 +242,6 @@ export function ProductDetailPage({ product }: ProductDetailPageProps) {
               <p className="font-sans text-4xl font-bold leading-tight break-words" style={{ color: '#c8922a' }}>
                 {formatPrice(product.price)}
               </p>
-              <p className="font-sans text-sm mt-2" style={{ color: '#8a6a40' }}>
-                Miễn phí vận chuyển cho đơn hàng trên 5.000.000 ₫
-              </p>
             </div>
 
             {/* Mô tả ngắn */}

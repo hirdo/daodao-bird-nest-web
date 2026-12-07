@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Noto_Sans } from 'next/font/google'
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+// The site's font (Noto Sans), self-hosted by next/font: no render-blocking request to
+// Google at runtime, and every visitor gets it (with the Vietnamese subset) even if the
+// font isn't installed on their device.
+const notoSans = Noto_Sans({
+  variable: '--font-noto-sans',
+  subsets: ['latin', 'vietnamese'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -46,9 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" style={{ backgroundColor: '#fdf8f3' }}>
+    <html lang="vi" className={notoSans.variable} style={{ backgroundColor: '#fdf8f3' }}>
       <meta name="google-site-verification" content="58yA90eR6HwpV9UzMPiKFK5bLNZjC_wbel6ZEf7WfTI" />
-      <body style={{ backgroundColor: '#fdf8f3', color: '#1a0a00' }} className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body style={{ backgroundColor: '#fdf8f3', color: '#1a0a00' }} className="antialiased">
         {children}
         <SpeedInsights />
       </body>

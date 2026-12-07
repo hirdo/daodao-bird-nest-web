@@ -6,10 +6,10 @@ export function AboutPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Hero Section */}
         <div className="mb-16">
-          <h1 style={{ fontFamily: 'var(--font-sans)', color: '#8b1a1a' }} className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 style={{ color: '#8b1a1a' }} className="text-5xl md:text-6xl font-bold mb-6">
             Giới Thiệu
           </h1>
-          <p style={{ fontFamily: 'var(--font-sans)', color: '#4a3728' }} className="text-xl leading-relaxed max-w-3xl">
+          <p style={{ color: '#4a3728' }} className="text-xl leading-relaxed max-w-3xl">
             Yến Sào Thiên Nhiên Mười Thiết – Đào Đào – giữ trọn tinh hoa tổ yến quê nhà Gò Công.
           </p>
         </div>
@@ -18,10 +18,10 @@ export function AboutPage() {
         <div className="max-w-4xl mb-16">
           {/* Text Content */}
           <div>
-            <h2 style={{ fontFamily: 'var(--font-sans)', color: '#1a0a00' }} className="text-3xl font-bold mb-6">
+            <h2 style={{ color: '#1a0a00' }} className="text-3xl font-bold mb-6">
               Câu Chuyện Khởi Nguồn Từ Tình Yêu Yến Sào
             </h2>
-            <div style={{ fontFamily: 'var(--font-sans)', color: '#4a3728' }} className="space-y-4 text-lg leading-relaxed">
+            <div style={{ color: '#4a3728' }} className="space-y-4 text-lg leading-relaxed">
               <p>
                 Câu chuyện của Yến sào thiên nhiên Mười Thiết bắt đầu từ một cái duyên rất tự nhiên vào khoảng năm 1988, khi những đàn chim yến bay về làm tổ trong chính ngôi nhà của gia đình tôi tại Gò Công. Từ khoảnh khắc giản dị đó, nghề nuôi và khai thác yến sào đã trở thành một phần gắn bó sâu sắc với gia đình suốt hơn 30 năm qua.
               </p>
@@ -38,7 +38,7 @@ export function AboutPage() {
         {/* Message Section */}
         <div className="text-center">
           <p
-            style={{ fontFamily: 'var(--font-sans)', color: '#4a3728' }}
+            style={{ color: '#4a3728' }}
             className="text-lg leading-relaxed max-w-3xl mx-auto italic"
           >
             Yến Sào Mười Thiết Đào Đào xin gửi tới Quý khách hàng lời cảm ơn chân thành vì đã ủng hộ chúng tôi trong suốt thời gian qua.

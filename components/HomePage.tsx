@@ -128,7 +128,7 @@ export function HomePage({ products }: HomePageProps) {
             <div className="w-16 h-1 mx-auto rounded" style={{ backgroundColor: '#c8922a' }} />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {featuredProducts.map((product: Product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -47,9 +47,54 @@ function PillButton({
   )
 }
 
+interface RoundButtonProps {
+  href: string
+  label: string
+  backgroundColor: string
+  rippleColor?: string
+  external?: boolean
+  children: React.ReactNode
+}
+
+/** Mobile: compact round button (same icons as the desktop pills, no text label). */
+function RoundButton({
+  href,
+  label,
+  backgroundColor,
+  rippleColor,
+  external,
+  children,
+}: RoundButtonProps) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      title={label}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="relative inline-flex"
+    >
+      {rippleColor && (
+        <span
+          aria-hidden
+          className="absolute inset-0 rounded-full animate-float-ripple"
+          style={{ backgroundColor: rippleColor }}
+        />
+      )}
+      <span
+        className="relative flex size-12 items-center justify-center rounded-full border-2 border-white shadow-lg"
+        style={{ backgroundColor }}
+      >
+        {children}
+      </span>
+    </a>
+  )
+}
+
 export function FloatingContacts() {
   return (
     <>
+      {/* ── Desktop/tablet (md+): pill buttons in both bottom corners ── */}
+      <div className="hidden md:block">
       {/* Hotline - Bottom Left */}
       <div className="fixed z-50 bottom-6 left-4 sm:left-6">
         <PillButton
@@ -105,6 +150,42 @@ export function FloatingContacts() {
             Messenger
           </span>
         </PillButton>
+      </div>
+      </div>
+
+      {/* ── Mobile (< md): round buttons stacked bottom-right so they don't cover content ── */}
+      <div className="md:hidden fixed z-50 bottom-4 right-3 flex flex-col items-end gap-3">
+        <RoundButton
+          href="https://www.facebook.com/share/1BLqoquDQi/?mibextid=wwXIfr"
+          label="Chat Messenger"
+          backgroundColor="#0084ff"
+          external
+        >
+          <img
+            src={MESSENGER_ICON_URL}
+            alt="Messenger"
+            className="w-7 h-7 object-contain animate-float-shake"
+            loading="eager"
+          />
+        </RoundButton>
+
+        <RoundButton href="https://zalo.me/0938013789" label="Chat Zalo" backgroundColor="#0068ff" external>
+          <img
+            src={ZALO_ICON_URL}
+            alt="Zalo"
+            className="w-7 h-7 object-contain animate-float-shake"
+            loading="eager"
+          />
+        </RoundButton>
+
+        <RoundButton
+          href="tel:0938013789"
+          label="Gọi hotline 0938 013 789"
+          backgroundColor="#10b981"
+          rippleColor="rgba(16,185,129,0.45)"
+        >
+          <Phone className="w-6 h-6 text-white animate-float-shake" strokeWidth={2.5} />
+        </RoundButton>
       </div>
     </>
   )
