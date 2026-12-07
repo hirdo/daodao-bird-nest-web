@@ -134,6 +134,12 @@ SUPABASE_SERVICE_ROLE_KEY=
 SESSION_SECRET=
 ADMIN_USER=
 ADMIN_PASS=
+
+# Contact form email (Gmail SMTP). SMTP_PASS is a Gmail *App Password*, not the account password:
+# Google Account → Security → 2-Step Verification (must be on) → App passwords.
+SMTP_USER=yensaomuoithiet.daodao@gmail.com
+SMTP_PASS=
+# Optional: CONTACT_TO (recipient, defaults to yensaomuoithiet.daodao@gmail.com), SMTP_HOST, SMTP_PORT
 ```
 
 ## Install and Run
