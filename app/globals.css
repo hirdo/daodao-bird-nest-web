@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-heading: var(--font-noto-sans), system-ui, sans-serif;
+  --font-sans: var(--font-noto-sans), system-ui, sans-serif;
   --font-mono: 'Courier New', monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -98,7 +98,7 @@
   body {
     background-color: #fdf8f3;
     color: #1a0a00;
-    font-family: var(--font-be-vietnam), system-ui, sans-serif;
+    font-family: var(--font-noto-sans), system-ui, sans-serif;
   }
 }
 
@@ -169,12 +169,4 @@
   filter: blur(4px);
   z-index: -1;
   pointer-events: none;
-}
-
-/* ── Storefront headings ─────────────────────── */
-/* Unlayered on purpose: it must win over the `font-sans` utility that many headings carry.
-   Scoped to the storefront so the admin keeps the plain sans face. */
-.storefront :is(h1, h2) {
-  font-family: var(--font-playfair), Georgia, serif;
-  letter-spacing: -0.005em;
 }
